@@ -1,0 +1,473 @@
+"use client";
+import React, { useMemo } from "react";
+import { motion } from "framer-motion";
+import {
+  MapPin,
+  MessageCircle,
+  PawPrint,
+  Sparkles,
+  ShieldCheck,
+  Stethoscope,
+  Syringe,
+  Scissors,
+} from "lucide-react";
+
+type Links = {
+  whatsapp: { davi: string; enzo: string };
+  mapsPage: string; // abre no google maps
+  mapsEmbed: string; // embed iframe
+};
+
+export default function EquipePetDeTodosSite() {
+  const links: Links = useMemo(
+    () => ({
+      whatsapp: {
+        davi: "https://wa.me/5515991729405?text=Ol%C3%A1!%20Quero%20o%20Plano%20Individual%20da%20Equipe%20Pet%20de%20Todos.",
+        enzo: "https://wa.me/5515996972011?text=Ol%C3%A1!%20Quero%20o%20Plano%20Fam%C3%ADlia%20da%20Equipe%20Pet%20de%20Todos.",
+      },
+      mapsPage:
+        "https://www.google.com/maps/place/Av.+Bar%C3%A3o+de+Tatu%C3%AD,+375+-+Jardim+Vergueiro,+Sorocaba+-+SP,+18030-000/@-23.5067824,-47.4652718,17z",
+      mapsEmbed:
+        "https://www.google.com/maps?q=-23.5067873,-47.4626969&z=17&output=embed",
+    }),
+    []
+  );
+
+  return (
+    <div className="min-h-screen text-slate-900">
+      {/* FUNDO “PAPEL” + GRADIENTES (igual vibe da imagem) */}
+      <div className="fixed inset-0 -z-10 bg-[#f7f2e7]" />
+      <div className="fixed inset-0 -z-10 opacity-90">
+        <div className="absolute -top-40 -left-40 h-[520px] w-[520px] rounded-full bg-emerald-300/40 blur-3xl" />
+        <div className="absolute -top-24 -right-40 h-[520px] w-[520px] rounded-full bg-orange-300/45 blur-3xl" />
+        <div className="absolute -bottom-40 left-1/2 h-[620px] w-[620px] -translate-x-1/2 rounded-full bg-emerald-200/35 blur-3xl" />
+      </div>
+
+      <Header links={links} />
+
+      <main id="top" className="mx-auto max-w-6xl px-4 pb-14">
+        <Hero links={links} />
+        <Planos links={links} />
+        <Servicos />
+        <CTAFinal links={links} />
+        <Mapa links={links} />
+        <Footer />
+      </main>
+    </div>
+  );
+}
+
+function Header({ links }: { links: Links }) {
+  return (
+    <div className="sticky top-0 z-40 backdrop-blur bg-[#f7f2e7]/70 border-b border-emerald-200/60">
+      <div className="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between gap-3">
+        <a href="#top" className="flex items-center gap-3">
+          {/* “logo” com vocês */}
+          <div className="h-10 w-10 rounded-2xl overflow-hidden border border-emerald-200 bg-white shadow-sm">
+            <img
+              src="/equipe.jpg"
+              alt="Equipe Pet de Todos"
+              className="h-full w-full object-cover"
+            />
+          </div>
+
+          <div className="leading-tight">
+            <div className="font-black tracking-tight text-[15px] sm:text-[16px]">
+              EQUIPE PET DE TODOS
+            </div>
+            <div className="text-xs text-slate-600 -mt-0.5">Plano • Banho • Cuidado</div>
+          </div>
+        </a>
+
+        <nav className="hidden md:flex items-center gap-6 text-sm font-extrabold text-slate-700">
+          <a className="hover:text-emerald-800" href="#planos">
+            Planos
+          </a>
+          <a className="hover:text-emerald-800" href="#servicos">
+            Serviços
+          </a>
+          <a className="hover:text-emerald-800" href="#mapa">
+            Banho
+          </a>
+        </nav>
+
+        <a
+          href={links.whatsapp.davi}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-2 rounded-2xl px-4 py-2 font-black bg-emerald-700 text-white shadow hover:bg-emerald-800"
+        >
+          <MessageCircle className="h-4 w-4" />
+          WhatsApp
+        </a>
+      </div>
+    </div>
+  );
+}
+
+function Hero({ links }: { links: Links }) {
+  return (
+    <section className="pt-8 sm:pt-10">
+      <div className="grid lg:grid-cols-2 gap-6 lg:gap-10 items-center">
+        {/* TEXTO ESQUERDA */}
+        <div>
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45 }}
+            className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-black bg-emerald-200/70 text-emerald-900 border border-emerald-200"
+          >
+            <Sparkles className="h-4 w-4" />
+            Seu pet com saúde em dia, por muito menos
+          </motion.div>
+
+          <motion.h1
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.05 }}
+            className="mt-4 text-4xl sm:text-5xl font-black tracking-tight text-emerald-950"
+          >
+            Plano de saúde + cuidados essenciais{" "}
+            <span className="text-emerald-800">em um só lugar.</span>
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="mt-4 text-slate-700 max-w-xl"
+          >
+            Atendimento simples e direto: você chama no WhatsApp, a gente orienta e resolve.
+            Ideal para quem quer cuidar do pet sem sustos no bolso.
+          </motion.p>
+
+          <div className="mt-6 flex flex-col sm:flex-row gap-3">
+            <a
+              href="#planos"
+              className="inline-flex items-center justify-center rounded-2xl px-6 py-3 font-black bg-emerald-900 text-white shadow hover:bg-emerald-950"
+            >
+              Ver planos
+            </a>
+
+            <a
+              href={links.mapsPage}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-3 font-black bg-white/70 border border-slate-200 shadow-sm hover:bg-white"
+            >
+              <MapPin className="h-5 w-5" />
+              Ver no mapa
+            </a>
+          </div>
+        </div>
+
+        {/* ARTE DIREITA */}
+        <div className="relative">
+          <div className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-emerald-300/40 to-orange-300/40 blur-2xl" />
+          <div className="relative overflow-hidden rounded-[2.5rem] border border-white/60 bg-white/60 shadow-xl">
+            <div className="p-4 sm:p-5">
+              <div className="rounded-[2rem] overflow-hidden border border-white bg-white shadow-sm">
+                <div className="aspect-[16/12] sm:aspect-[16/11] bg-slate-100">
+                  <img
+                    src="/equipe.jpg"
+                    alt="Equipe Pet de Todos"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+              </div>
+
+              {/* “cartão” endereço + botões (como na foto) */}
+              <div className="mt-4 rounded-3xl bg-white/80 backdrop-blur border border-white shadow p-4">
+                <div className="flex items-start gap-3">
+                  <div className="h-10 w-10 rounded-2xl bg-emerald-100 text-emerald-800 inline-flex items-center justify-center">
+                    <MapPin className="h-5 w-5" />
+                  </div>
+                  <div className="text-sm">
+                    <div className="font-black">Av. Barão de Tatuí 375</div>
+                    <div className="text-slate-600 font-semibold">
+                      Jd. Vergueiro — Sorocaba/SP
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mt-3 grid grid-cols-2 gap-2">
+                  <a
+                    href={links.whatsapp.davi}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-2 font-black bg-emerald-900 text-white hover:bg-emerald-950"
+                  >
+                    <MessageCircle className="h-4 w-4" />
+                    Davi
+                  </a>
+                  <a
+                    href={links.whatsapp.enzo}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-2 font-black bg-emerald-900 text-white hover:bg-emerald-950"
+                  >
+                    <MessageCircle className="h-4 w-4" />
+                    Enzo
+                  </a>
+                </div>
+              </div>
+
+              {/* bolinhas como carrossel (decorativo) */}
+              <div className="mt-3 flex justify-center gap-2">
+                <span className="h-2.5 w-2.5 rounded-full bg-emerald-700" />
+                <span className="h-2.5 w-2.5 rounded-full bg-emerald-200" />
+                <span className="h-2.5 w-2.5 rounded-full bg-emerald-200" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Planos({ links }: { links: Links }) {
+  return (
+    <section id="planos" className="mt-10 sm:mt-12">
+      <div className="grid md:grid-cols-2 gap-5">
+        <PlanoCard
+          title="Plano Individual"
+          price="R$ 29,90"
+          sub="mensais"
+          badge="Para 01 pet"
+          accent="orange"
+          img="/equipe.jpg"
+          ctaText="Falar com Davi"
+          ctaHref={links.whatsapp.davi}
+        />
+        <PlanoCard
+          title="Plano Família"
+          price="R$ 39,90"
+          sub="mensais"
+          badge="Até 04 pets"
+          accent="green"
+          img="/equipe.jpg"
+          ctaText="Falar com Enzo"
+          ctaHref={links.whatsapp.enzo}
+        />
+      </div>
+    </section>
+  );
+}
+
+function PlanoCard({
+  title,
+  price,
+  sub,
+  badge,
+  accent,
+  img,
+  ctaText,
+  ctaHref,
+}: {
+  title: string;
+  price: string;
+  sub: string;
+  badge: string;
+  accent: "orange" | "green";
+  img: string;
+  ctaText: string;
+  ctaHref: string;
+}) {
+  const top =
+    accent === "orange"
+      ? "from-orange-300/70 to-orange-100/40"
+      : "from-emerald-300/65 to-emerald-100/40";
+
+  const pill =
+    accent === "orange"
+      ? "bg-orange-200/80 text-orange-900 border-orange-200"
+      : "bg-emerald-200/80 text-emerald-900 border-emerald-200";
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 10 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.25 }}
+      transition={{ duration: 0.45 }}
+      className="rounded-[2.2rem] overflow-hidden border border-white/70 bg-white/55 shadow-xl"
+    >
+      <div className={`p-5 sm:p-6 bg-gradient-to-br ${top}`}>
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <div className="text-2xl font-black tracking-tight">{title}</div>
+            <div className={`mt-2 inline-flex items-center rounded-full px-3 py-1 text-xs font-black border ${pill}`}>
+              {badge}
+            </div>
+          </div>
+
+          <div className="text-right">
+            <div className="text-4xl font-black">{price}</div>
+            <div className="-mt-1 text-slate-700 font-bold">{sub}</div>
+          </div>
+        </div>
+
+        <div className="mt-4 rounded-3xl bg-white/70 border border-white shadow-sm overflow-hidden">
+          <div className="aspect-[16/8] bg-slate-100">
+            <img src={img} alt={title} className="h-full w-full object-cover" />
+          </div>
+        </div>
+
+        <a
+          href={ctaHref}
+          target="_blank"
+          rel="noreferrer"
+          className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-2xl px-5 py-3 font-black bg-emerald-900 text-white hover:bg-emerald-950"
+        >
+          <MessageCircle className="h-5 w-5" />
+          {ctaText}
+        </a>
+      </div>
+    </motion.div>
+  );
+}
+
+function Servicos() {
+  const items = [
+    { icon: Stethoscope, title: "Consultas", desc: "Acompanhamento para manter tudo em dia." },
+    { icon: Syringe, title: "Vacinas", desc: "Prevenção e proteção do seu pet." },
+    { icon: ShieldCheck, title: "Especialidades", desc: "Orientação quando precisar." },
+    { icon: Scissors, title: "Cirurgias", desc: "Apoio e direcionamento conforme o caso." },
+  ];
+
+  return (
+    <section id="servicos" className="mt-10 sm:mt-12">
+      <div className="rounded-[2.2rem] bg-white/55 border border-white/70 shadow-xl p-6 sm:p-8">
+        <div className="flex items-center gap-2 text-emerald-900 font-black">
+          <PawPrint className="h-5 w-5" />
+          O que está incluso
+        </div>
+        <div className="mt-1 text-slate-700">
+          Cobertura pensada para manter seu pet saudável o ano inteiro.
+        </div>
+
+        <div className="mt-5 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {items.map((it) => (
+            <div
+              key={it.title}
+              className="rounded-3xl bg-white/75 border border-slate-200 shadow-sm p-5"
+            >
+              <div className="h-12 w-12 rounded-2xl bg-orange-100 text-orange-800 inline-flex items-center justify-center">
+                <it.icon className="h-6 w-6" />
+              </div>
+              <div className="mt-3 font-black">{it.title}</div>
+              <div className="mt-1 text-slate-600 text-sm">{it.desc}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function CTAFinal({ links }: { links: Links }) {
+  return (
+    <section className="mt-10 sm:mt-12">
+      <div className="rounded-[2.4rem] overflow-hidden shadow-2xl border border-emerald-900/10 bg-gradient-to-br from-emerald-950 to-emerald-900 text-white">
+        <div className="p-7 sm:p-10 grid lg:grid-cols-2 gap-6 items-center">
+          <div>
+            <div className="text-3xl sm:text-4xl font-black tracking-tight">
+              Chama no WhatsApp <br className="hidden sm:block" />
+              e cuide do seu pet hoje
+            </div>
+            <div className="mt-2 text-white/80 font-semibold">
+              Davi e Enzo estão prontos para te atender.
+            </div>
+          </div>
+
+          <div className="flex flex-col sm:flex-row gap-3 lg:justify-end">
+            <a
+              href={links.whatsapp.davi}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 font-black bg-white text-emerald-950 hover:bg-white/90"
+            >
+              <MessageCircle className="h-5 w-5" />
+              WhatsApp Davi
+            </a>
+            <a
+              href={links.whatsapp.enzo}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 font-black bg-emerald-400 text-emerald-950 hover:bg-emerald-300"
+            >
+              <MessageCircle className="h-5 w-5" />
+              WhatsApp Enzo
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Mapa({ links }: { links: Links }) {
+  return (
+    <section id="mapa" className="mt-10 sm:mt-12">
+      <div className="grid lg:grid-cols-2 gap-5">
+        <div className="rounded-[2.2rem] bg-white/55 border border-white/70 shadow-xl p-6 sm:p-8">
+          <div className="flex items-center gap-2 font-black text-emerald-950">
+            <MapPin className="h-5 w-5" />
+            Onde fica nossa clínica
+          </div>
+          <div className="mt-2 text-slate-700 font-semibold">
+            Av. Barão de Tatuí 375 — Jd. Vergueiro — Sorocaba/SP
+          </div>
+
+          <div className="mt-4 flex flex-col sm:flex-row gap-3">
+            <a
+              href={links.mapsPage}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 font-black bg-white/80 border border-slate-200 shadow-sm hover:bg-white"
+            >
+              <MapPin className="h-5 w-5" />
+              Abrir no Maps
+            </a>
+            <a
+              href={links.whatsapp.davi}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 font-black bg-emerald-900 text-white hover:bg-emerald-950"
+            >
+              <MessageCircle className="h-5 w-5" />
+              Tirar dúvidas
+            </a>
+          </div>
+
+          <div className="mt-4 text-xs text-slate-600">
+            * Se quiser, eu adiciono horário de atendimento e Instagram aqui também.
+          </div>
+        </div>
+
+        <div className="rounded-[2.2rem] overflow-hidden bg-white/55 border border-white/70 shadow-xl">
+          <iframe
+            title="Mapa - Equipe Pet de Todos"
+            className="w-full h-[320px] sm:h-[360px]"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            src={links.mapsEmbed}
+          />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="mt-12">
+      <div className="rounded-[2rem] bg-white/55 border border-white/70 shadow-xl p-6 text-center">
+        <div className="font-black text-emerald-950">Equipe Pet de Todos</div>
+        <div className="text-sm text-slate-600">
+          © {new Date().getFullYear()} — Feito para divulgação online
+        </div>
+      </div>
+    </footer>
+  );
+}
